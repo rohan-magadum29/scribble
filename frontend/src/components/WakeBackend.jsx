@@ -1,5 +1,4 @@
 'use client';
-import { httpClient } from '@/lib/httpClient';
 import { useEffect, useState } from 'react';
 const WakeBackend = ({
   children
@@ -11,7 +10,9 @@ const WakeBackend = ({
       let timeout = null
         if(!serverOn)
         {
-            httpClient().then(() => {
+            fetch(
+        `${process.env.NEXT_PUBLIC_SOCKET_URL}`,
+      ).then(() => {
               setServerOn(true)
               sessionStorage.setItem('serverOn',true)
             }).catch(() => {
@@ -34,7 +35,7 @@ const WakeBackend = ({
   return (
     <div className='flex items-center justify-center w-full h-full '>
       
-        {serverOn  ? children :  <span className='text-2xl animate-pulse'>Waking Up Backend..</span> }</div>
+        {serverOn  ? children :  <span className='text-2xl animate-pulse'>Initialising Backend</span> }</div>
   )
 }
 
