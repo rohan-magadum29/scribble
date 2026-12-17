@@ -28,10 +28,6 @@ const WakeBackend = ({
           clearTimeout(timeout)
         }
     },[errorCount])
-    if(serverOn === null)
-      {
-        return null
-      } 
   return (
     <div className='flex items-center justify-center w-full h-full '>
       
