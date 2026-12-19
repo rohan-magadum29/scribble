@@ -40,7 +40,7 @@ const WakeBackend = ({ children }) => {
 
         console.error(error);
 
-        timeout = setTimeout(wakeBackend, 60000);
+        timeout = setTimeout(wakeBackend, 30000);
       }
     };
 
