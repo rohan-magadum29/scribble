@@ -21,6 +21,10 @@ app.get("/", (_req, res) => {
   res.status(200).send("Scribble server is running");
 });
 
+app.get("/health", (req, res) => {
+  res.status(200).json({ status: "ok" });
+});
+
 app.use(errorMiddleware);
 
 export default app;
