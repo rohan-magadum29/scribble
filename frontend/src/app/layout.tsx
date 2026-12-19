@@ -29,9 +29,9 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="h-screen w-screen overflow-hidden flex flex-col">
-        <WakeBackend >
+        {/* <WakeBackend > */}
         {children}
-          </WakeBackend>
+          {/* </WakeBackend> */}
         <ToastProvider />
       </body>
     </html>
